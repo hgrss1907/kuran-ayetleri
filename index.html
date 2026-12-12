@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Kur'an-ı Kerîm</title>
+<title>Kur'an-ı Kerîm - Tüm Ayetler</title>
 
 <style>
 :root{
  --bg:#f6f4ee;
- --card:#fff;
+ --card:#ffffff;
  --text:#26332d;
  --muted:#6c7771;
  --green:#315c4a;
@@ -20,7 +20,9 @@
  --danger:#fff0f2;
 }
 
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
 
 body{
  margin:0;
@@ -31,13 +33,15 @@ body{
 
 header{
  background:linear-gradient(135deg,#315c4a,#477963);
- color:#fff;
+ color:white;
  text-align:center;
  padding:30px 18px;
  border-radius:0 0 30px 30px;
 }
 
-.logo{font-size:42px}
+.logo{
+ font-size:42px;
+}
 
 header h1{
  margin:5px 0;
@@ -50,7 +54,7 @@ header p{
 }
 
 .container{
- max-width:950px;
+ max-width:900px;
  margin:auto;
  padding:20px 15px 50px;
 }
@@ -59,7 +63,7 @@ header p{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:9px;
- margin-bottom:14px;
+ margin-bottom:15px;
 }
 
 .tool{
@@ -72,9 +76,17 @@ header p{
  color:var(--text);
 }
 
-.searchBtn{background:#fff0bd}
-.favoriteBtn{background:#ffecef}
-.darkBtn{background:#e8eef8}
+.searchBtn{
+ background:#fff0bd;
+}
+
+.favoriteBtn{
+ background:#ffecef;
+}
+
+.darkBtn{
+ background:#e8eef8;
+}
 
 .searchPanel{
  display:none;
@@ -96,16 +108,16 @@ header p{
  color:var(--text);
 }
 
-.searchHint{
- color:var(--muted);
+.searchInfo{
+ margin-top:8px;
  font-size:13px;
- margin-top:9px;
  line-height:1.5;
+ color:var(--muted);
 }
 
 .searchResults{
  margin-top:12px;
- max-height:520px;
+ max-height:560px;
  overflow:auto;
 }
 
@@ -128,73 +140,36 @@ header p{
 }
 
 .resultText{
- line-height:1.6;
  font-size:15px;
+ line-height:1.6;
 }
 
-.surePanel{
+.ayahPanel{
  background:var(--card);
  border:2px solid var(--border);
  border-radius:22px;
  overflow:hidden;
 }
 
-.sureHeader{
+.panelHeader{
  padding:18px;
  background:var(--soft);
  color:var(--green);
- font-size:20px;
+ font-size:21px;
  font-weight:900;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 
-.sureGrid{
- display:grid;
- grid-template-columns:1fr 1fr;
-}
-
-.sureButton{
- border:0;
- border-bottom:1px solid var(--border);
- background:var(--card);
- color:var(--text);
- padding:16px 13px;
- text-align:left;
- font-size:16px;
- cursor:pointer;
-}
-
-.sureButton:hover{
- background:var(--soft);
-}
-
-.number{
- color:var(--green2);
- font-weight:900;
-}
-
-.sureView{
- display:none;
- margin-top:17px;
-}
-
-.back{
- border:0;
- background:#fff0bd;
- border-radius:13px;
- padding:11px 15px;
- font-weight:900;
- cursor:pointer;
-}
-
-.sureTitle{
- color:var(--green);
- font-size:28px;
- margin:18px 0 4px;
-}
-
-.sureInfo{
+.progress{
+ font-size:12px;
  color:var(--muted);
- margin-bottom:15px;
+ font-weight:700;
+}
+
+.ayahList{
+ padding:0 10px 15px;
 }
 
 .ayah{
@@ -212,13 +187,13 @@ header p{
 
 .ayahNumber{
  color:var(--gold);
- font-size:15px;
+ font-size:14px;
  font-weight:900;
  margin-bottom:9px;
 }
 
 .reading{
- font-size:20px;
+ font-size:19px;
  line-height:1.85;
  margin-bottom:14px;
 }
@@ -239,22 +214,27 @@ header p{
  line-height:1.75;
 }
 
-.ayahButtons{
- display:flex;
- gap:8px;
- margin-top:13px;
-}
-
 .smallButton{
  border:0;
  border-radius:11px;
  padding:10px 12px;
  font-weight:800;
  cursor:pointer;
+ background:#ffecef;
+ margin-top:12px;
 }
 
-.favorite{
- background:#ffecef;
+.loadMore{
+ width:100%;
+ border:0;
+ border-radius:15px;
+ background:var(--green);
+ color:white;
+ padding:15px;
+ font-size:16px;
+ font-weight:800;
+ margin-top:5px;
+ cursor:pointer;
 }
 
 .detail{
@@ -266,9 +246,18 @@ header p{
  margin-top:17px;
 }
 
+.back{
+ border:0;
+ background:#fff0bd;
+ border-radius:13px;
+ padding:11px 15px;
+ font-weight:900;
+ cursor:pointer;
+}
+
 .detail h2{
  color:var(--green);
- margin-top:17px;
+ margin-top:18px;
 }
 
 .detailReading{
@@ -306,10 +295,6 @@ header p{
  line-height:1.6;
 }
 
-.favoriteList{
- margin-top:14px;
-}
-
 .empty{
  padding:25px;
  text-align:center;
@@ -328,126 +313,183 @@ header p{
  --danger:#39272b;
 }
 
-.darkMode .sureButton{
- color:var(--text);
-}
-
 .darkMode .searchPanel input{
  background:var(--card);
  color:var(--text);
 }
 
 @media(max-width:620px){
- .sureGrid{
-  grid-template-columns:1fr;
- }
-
- .sureTitle{
-  font-size:25px;
- }
 
  .reading{
-  font-size:19px;
+  font-size:18px;
  }
+
+ .detailReading{
+  font-size:21px;
+ }
+
 }
 </style>
 </head>
 
+
 <body>
 
+
 <header>
- <div class="logo">📖</div>
- <h1>Kur'an-ı Kerîm</h1>
- <p>Oku • Anla • Düşün</p>
+
+<div class="logo">
+📖
+</div>
+
+<h1>
+Kur'an-ı Kerîm
+</h1>
+
+<p>
+Tüm Ayetler • Oku • Anla
+</p>
+
 </header>
+
 
 <div class="container">
 
+
 <div class="toolbar">
 
-<button class="tool searchBtn" onclick="toggleSearch()">
- 🔎 Ayet Ara
+<button
+class="tool searchBtn"
+onclick="toggleSearch()">
+
+🔎 Ayet Ara
+
 </button>
 
-<button class="tool favoriteBtn" onclick="showFavorites()">
- ⭐ Favoriler
+
+<button
+class="tool favoriteBtn"
+onclick="showFavorites()">
+
+⭐ Favoriler
+
 </button>
 
-<button class="tool darkBtn" onclick="toggleDark()">
- 🌙 Gece Modu
+
+<button
+class="tool darkBtn"
+onclick="toggleDark()">
+
+🌙 Gece Modu
+
 </button>
 
 </div>
 
 
-<div id="searchPanel" class="searchPanel">
+<div
+id="searchPanel"
+class="searchPanel">
 
 <input
- id="searchInput"
- type="search"
- placeholder="Sure, ayet, okunuş veya meal ara..."
- autocomplete="off"
+id="searchInput"
+type="search"
+placeholder="Ayet, okunuş veya meal ara..."
+autocomplete="off"
 >
 
-<div class="searchHint">
-Arama ilk kez kullanıldığında Kur'an verileri hazırlanır.
-Bu işlem birkaç saniye sürebilir.
-</div>
+<div class="searchInfo">
 
-<div id="searchResults" class="searchResults"></div>
+Arama; ayetin okunuşu, Türkçe meali
+ve sure adı içinde yapılır.
 
 </div>
 
-
-<div id="surePanel" class="surePanel">
-
-<div class="sureHeader">
-📖 Sureler
-</div>
-
-<div id="sureGrid" class="sureGrid">
-
-<div class="loading">
-Sureler yükleniyor...
-</div>
-
+<div
+id="searchResults"
+class="searchResults">
 </div>
 
 </div>
 
 
-<div id="sureView" class="sureView">
+<div
+id="ayahPanel"
+class="ayahPanel">
 
-<button class="back" onclick="backToSurahs()">
-← Surelere dön
-</button>
+<div class="panelHeader">
 
-<h2 id="sureTitle" class="sureTitle"></h2>
-
-<div id="sureInfo" class="sureInfo"></div>
-
-<div id="ayahList"></div>
-
-</div>
-
-
-<div id="detail" class="detail">
-
-<button class="back" onclick="closeDetail()">
-← Ayetlere dön
-</button>
-
-<h2 id="detailTitle"></h2>
-
-<div class="detailReading" id="detailReading"></div>
-
-<span class="mealLabel">
-Türkçe Meali
+<span>
+📜 Tüm Ayetler
 </span>
 
-<div class="detailMeal" id="detailMeal"></div>
+<span
+id="progress"
+class="progress">
 
-<div class="reference" id="detailReference"></div>
+Hazırlanıyor...
+
+</span>
+
+</div>
+
+
+<div
+id="ayahList"
+class="ayahList">
+
+<div class="loading">
+
+Kur'an ayetleri hazırlanıyor...
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+id="detail"
+class="detail">
+
+<button
+class="back"
+onclick="closeDetail()">
+
+← Ayetlere dön
+
+</button>
+
+
+<h2
+id="detailTitle">
+</h2>
+
+
+<div
+id="detailReading"
+class="detailReading">
+</div>
+
+
+<span class="mealLabel">
+
+Türkçe Meali
+
+</span>
+
+
+<div
+id="detailMeal"
+class="detailMeal">
+</div>
+
+
+<div
+id="detailReference"
+class="reference">
+</div>
 
 </div>
 
@@ -457,28 +499,33 @@ Türkçe Meali
 
 <script>
 
-const API =
+const API=
 "https://idamedya.org/api/v1";
 
-let favorites =
+
+let allVerses=[];
+
+let favorites=
 JSON.parse(
- localStorage.getItem("kuranAyetFavorileri") || "[]"
+localStorage.getItem(
+"kuranAyetFavorileri"
+)||"[]"
 );
 
-let allSurahs = [];
+let visibleCount=80;
 
-let searchCache = {};
+let allLoaded=false;
 
-let searchReady = false;
+let loading=false;
 
 
-/* ==========================
+/* =========================
    YARDIMCILAR
-========================== */
+========================= */
 
 function esc(text){
 
- return String(text ?? "")
+ return String(text??"")
  .replace(/&/g,"&amp;")
  .replace(/</g,"&lt;")
  .replace(/>/g,"&gt;")
@@ -490,17 +537,23 @@ function esc(text){
 
 function toggleSearch(){
 
- const panel =
- document.getElementById("searchPanel");
+ const panel=
+ document.getElementById(
+  "searchPanel"
+ );
 
- panel.style.display =
- panel.style.display === "block"
- ? "none"
- : "block";
+ panel.style.display=
+ panel.style.display==="block"
+ ?"none"
+ :"block";
 
- if(panel.style.display === "block"){
+ if(
+  panel.style.display==="block"
+ ){
 
-  document.getElementById("searchInput").focus();
+  document
+  .getElementById("searchInput")
+  .focus();
 
  }
 
@@ -509,39 +562,53 @@ function toggleSearch(){
 
 function toggleDark(){
 
- document.body.classList.toggle("darkMode");
+ document.body.classList.toggle(
+  "darkMode"
+ );
 
  localStorage.setItem(
   "kuranDark",
-  document.body.classList.contains("darkMode")
-  ? "1"
-  : "0"
+  document.body.classList.contains(
+   "darkMode"
+  )
+  ?"1"
+  :"0"
  );
 
 }
 
 
 if(
- localStorage.getItem("kuranDark")==="1"
+ localStorage.getItem(
+  "kuranDark"
+ )==="1"
 ){
 
- document.body.classList.add("darkMode");
+ document.body.classList.add(
+  "darkMode"
+ );
 
 }
 
 
-/* ==========================
-   FAVORİ
-========================== */
+/* =========================
+   FAVORİLER
+========================= */
 
-function favoriteKey(sure,ayet){
+function favoriteKey(
+ sure,
+ ayet
+){
 
- return sure + ":" + ayet;
+ return sure+":"+ayet;
 
 }
 
 
-function isFavorite(sure,ayet){
+function isFavorite(
+ sure,
+ ayet
+){
 
  return favorites.includes(
   favoriteKey(sure,ayet)
@@ -550,17 +617,22 @@ function isFavorite(sure,ayet){
 }
 
 
-function toggleFavorite(sure,ayet){
+function toggleFavorite(
+ sure,
+ ayet
+){
 
- const key =
+ const key=
  favoriteKey(sure,ayet);
 
- if(isFavorite(sure,ayet)){
+ if(
+  isFavorite(sure,ayet)
+ ){
 
-  favorites =
+  favorites=
    favorites.filter(
     function(x){
-     return x !== key;
+     return x!==key;
     }
    );
 
@@ -575,345 +647,444 @@ function toggleFavorite(sure,ayet){
   JSON.stringify(favorites)
  );
 
-}
-
-
-/* ==========================
-   SURELERİ YÜKLE
-========================== */
-
-async function loadSurahs(){
-
- const grid =
- document.getElementById("sureGrid");
-
- try{
-
-  const response =
-  await fetch(
-   API + "/sureler"
-  );
-
-  if(!response.ok){
-   throw new Error();
-  }
-
-  const json =
-  await response.json();
-
-  allSurahs =
-   json.data || json;
-
-  grid.innerHTML = "";
-
-  allSurahs.forEach(
-   function(sure){
-
-    const number =
-     sure.no ||
-     sure.number ||
-     sure.id;
-
-    const name =
-     sure.turkce ||
-     sure.turkceAd ||
-     sure.name_tr ||
-     sure.nameTurkish ||
-     sure.name ||
-     sure.ad ||
-     ("Sure " + number);
-
-    const count =
-     sure.ayet_sayisi ||
-     sure.ayetSayisi ||
-     sure.ayah_count ||
-     "";
-
-    const button =
-     document.createElement("button");
-
-    button.className =
-     "sureButton";
-
-    button.innerHTML =
-     '<span class="number">' +
-     number +
-     '.</span> ' +
-     esc(name) +
-     (
-      count
-      ? " (" + count + " ayet)"
-      : ""
-     );
-
-    button.onclick =
-     function(){
-
-      loadSurah(
-       number,
-       name,
-       count
-      );
-
-     };
-
-    grid.appendChild(button);
-
-   }
-  );
-
- }catch(error){
-
-  grid.innerHTML =
-   '<div class="error">' +
-   'Sureler yüklenemedi.<br><br>' +
-   'Sayfayı yenileyip tekrar deneyin.' +
-   '</div>';
-
- }
+ renderAll();
 
 }
 
 
-/* ==========================
-   SURE AÇ
-========================== */
+/* =========================
+   AYET VERİSİ
+========================= */
 
-async function loadSurah(
- number,
- name,
- count
+function normalizeVerse(
+ verse,
+ index
 ){
 
- document.getElementById(
-  "surePanel"
- ).style.display = "none";
+ return {
 
- document.getElementById(
-  "detail"
- ).style.display = "none";
+  number:
+   verse.no||
+   verse.number||
+   verse.numberInSurah||
+   index+1,
 
- document.getElementById(
-  "sureView"
- ).style.display = "block";
+  reading:
+   verse.okunus||
+   verse.okunusu||
+   verse.transcription||
+   verse.reading||
+   "",
 
- document.getElementById(
-  "sureTitle"
- ).textContent =
- number + ". " + name;
+  meal:
+   verse.meal||
+   verse.translation||
+   verse.turkce||
+   ""
 
- document.getElementById(
-  "sureInfo"
- ).textContent =
- count
- ? count + " ayet"
- : "Ayetler yükleniyor...";
+ };
 
- const list =
- document.getElementById(
-  "ayetList"
- );
+}
 
- list.innerHTML =
-  '<div class="loading">' +
-  '📖 Ayetler yükleniyor...' +
-  '</div>';
+
+/* =========================
+   TÜM AYETLER
+========================= */
+
+async function loadAll(){
+
+ if(loading)return;
+
+ loading=true;
 
  try{
 
-  const response =
+  const response=
    await fetch(
-    API + "/sure/" + number
+    API+"/sureler"
    );
 
   if(!response.ok){
+
    throw new Error();
+
   }
 
-  const json =
+  const json=
    await response.json();
 
-  const data =
-   json.data || json;
+  const surahs=
+   json.data||json;
 
-  const verses =
-   data.ayetler ||
-   data.verses ||
-   data.ayahs ||
-   [];
+  allVerses=[];
 
-  searchCache[number] = {
-   number:number,
-   name:name,
-   verses:verses
-  };
 
-  list.innerHTML = "";
+  /*
+   Sureleri dört grup halinde
+   indiriyoruz.
+  */
 
-  verses.forEach(
-   function(verse,index){
+  for(
+   let start=0;
+   start<surahs.length;
+   start+=4
+  ){
 
-    const ayetNo =
-     verse.no ||
-     verse.number ||
-     verse.numberInSurah ||
-     index + 1;
+   const group=
+    surahs.slice(
+     start,
+     start+4
+    );
 
-    const reading =
-     verse.okunus ||
-     verse.okunusu ||
-     verse.transcription ||
-     verse.reading ||
-     "";
 
-    const meal =
-     verse.meal ||
-     verse.translation ||
-     verse.turkce ||
-     "";
+   await Promise.all(
 
-    const card =
-     document.createElement("div");
+    group.map(
+     async function(sure){
 
-    card.className = "ayet";
+      const number=
+       sure.no||
+       sure.number||
+       sure.id;
 
-    card.innerHTML =
 
-     '<div class="ayahNumber">' +
-     "AYET " + ayetNo +
-     '</div>' +
+      const name=
+       sure.turkce||
+       sure.turkceAd||
+       sure.name_tr||
+       sure.nameTurkish||
+       sure.name||
+       sure.ad||
+       ("Sure "+number);
 
-     '<div class="reading">' +
-     esc(reading) +
-     '</div>' +
 
-     '<span class="mealLabel">' +
-     'Türkçe Meali' +
-     '</span>' +
+      try{
 
-     '<div class="meal">' +
-     esc(meal) +
-     '</div>' +
+       const response=
+        await fetch(
+         API+"/sure/"+number
+        );
 
-     '<div class="ayahButtons">' +
 
-     '<button class="smallButton favorite">' +
-     (
-      isFavorite(number,ayetNo)
-      ? "💖 Favoride"
-      : "⭐ Favori"
-     ) +
-     '</button>' +
+       if(!response.ok){
 
-     '</div>';
+        return;
 
-    card.onclick =
-     function(event){
+       }
 
-      if(
-       event.target.tagName === "BUTTON"
-      ){
-       return;
+
+       const json=
+        await response.json();
+
+       const data=
+        json.data||json;
+
+
+       const verses=
+        data.ayetler||
+        data.verses||
+        data.ayahs||
+        [];
+
+
+       verses.forEach(
+        function(verse,index){
+
+         const v=
+          normalizeVerse(
+           verse,
+           index
+          );
+
+
+         allVerses.push({
+
+          sure:number,
+
+          sureName:name,
+
+          number:v.number,
+
+          reading:v.reading,
+
+          meal:v.meal
+
+         });
+
+        }
+       );
+
+
+      }catch(error){
+
+       /* Bir sure başarısız
+          olursa diğerleri devam eder. */
+
       }
 
-      showAyah(
-       number,
-       name,
-       ayetNo,
-       reading,
-       meal
-      );
+     }
+    )
 
-     };
+   );
 
-    const favoriteButton =
-     card.querySelector(
-      ".favorite"
-     );
 
-    favoriteButton.onclick =
-     function(){
+   document.getElementById(
+    "progress"
+   ).textContent=
+    Math.min(
+     start+4,
+     surahs.length
+    )+
+    "/"+
+    surahs.length+
+    " sure";
 
-      toggleFavorite(
-       number,
-       ayetNo
-      );
+  }
 
-      this.textContent =
-       isFavorite(
-        number,
-        ayetNo
-       )
-       ? "💖 Favoride"
-       : "⭐ Favori";
 
-     };
+  allVerses.sort(
+   function(a,b){
 
-    list.appendChild(card);
+    return (
+     a.sure-b.sure
+    )||
+    (
+     a.number-b.number
+    );
 
    }
   );
 
-  document.getElementById(
-   "sureInfo"
-  ).textContent =
-   verses.length + " ayet";
+
+  allLoaded=true;
+
+  visibleCount=80;
+
+  renderAll();
+
 
  }catch(error){
 
-  list.innerHTML =
-   '<div class="error">' +
-   'Bu surenin ayetleri yüklenemedi.' +
-   '</div>';
+  document.getElementById(
+   "ayahList"
+  ).innerHTML=
+
+   '<div class="error">'+
+
+   "Kur'an ayetleri yüklenemedi."+
+   "<br><br>"+
+   "Sayfayı yenileyip tekrar deneyin."+
+
+   "</div>";
 
  }
+
+
+ loading=false;
 
 }
 
 
-/* ==========================
-   AYET DETAY
-========================== */
+/* =========================
+   AYETLERİ GÖSTER
+========================= */
 
-function showAyah(
- sure,
- sureName,
- ayet,
- reading,
- meal
-){
+function renderAll(){
+
+ const list=
+  document.getElementById(
+   "ayahList"
+  );
+
+
+ list.innerHTML="";
+
+
+ const visible=
+  allVerses.slice(
+   0,
+   visibleCount
+  );
+
+
+ visible.forEach(
+  function(v){
+
+   const card=
+    document.createElement(
+     "div"
+    );
+
+
+   card.className="ayah";
+
+
+   card.innerHTML=
+
+    '<div class="ayahNumber">'+
+    esc(v.sureName)+
+    " • Ayet "+
+    v.number+
+    "</div>"+
+
+    '<div class="reading">'+
+    esc(v.reading)+
+    "</div>"+
+
+    '<span class="mealLabel">'+
+    "Türkçe Meali"+
+    "</span>"+
+
+    '<div class="meal">'+
+    esc(v.meal)+
+    "</div>"+
+
+    '<button class="smallButton">'+
+    (
+     isFavorite(
+      v.sure,
+      v.number
+     )
+     ?"💖 Favoride"
+     :"⭐ Favori"
+    )+
+    "</button>";
+
+
+   card.onclick=
+    function(event){
+
+     if(
+      event.target.tagName==="BUTTON"
+     ){
+
+      return;
+
+     }
+
+     showDetail(v);
+
+    };
+
+
+   card.querySelector(
+    "button"
+   ).onclick=
+    function(){
+
+     toggleFavorite(
+      v.sure,
+      v.number
+     );
+
+    };
+
+
+   list.appendChild(card);
+
+  }
+ );
+
+
+ if(
+  visibleCount<
+  allVerses.length
+ ){
+
+  const more=
+   document.createElement(
+    "button"
+   );
+
+
+  more.className=
+   "loadMore";
+
+
+  more.textContent=
+   "Daha fazla ayet göster";
+
+
+  more.onclick=
+   function(){
+
+    visibleCount+=80;
+
+    renderAll();
+
+   };
+
+
+  list.appendChild(
+   more
+  );
+
+ }
+
 
  document.getElementById(
-  "sureView"
- ).style.display = "none";
+  "progress"
+ ).textContent=
+  allVerses.length+
+  " ayet";
+
+}
+
+
+/* =========================
+   AYET DETAY
+========================= */
+
+function showDetail(v){
+
+ document.getElementById(
+  "ayahPanel"
+ ).style.display=
+ "none";
+
 
  document.getElementById(
   "detail"
- ).style.display = "block";
+ ).style.display=
+ "block";
+
 
  document.getElementById(
   "detailTitle"
- ).textContent =
- sureName + " • Ayet " + ayet;
+ ).textContent=
+
+  v.sureName+
+  " • Ayet "+
+  v.number;
+
 
  document.getElementById(
   "detailReading"
- ).textContent =
- reading;
+ ).textContent=
+  v.reading;
+
 
  document.getElementById(
   "detailMeal"
- ).textContent =
- meal;
+ ).textContent=
+  v.meal;
+
 
  document.getElementById(
   "detailReference"
- ).textContent =
- "📚 Kur'an-ı Kerîm • " +
- sureName +
- " Suresi, " +
- ayet +
- ". ayet";
+ ).textContent=
+
+  "📚 Kur'an-ı Kerîm • "+
+  v.sureName+
+  " Suresi, "+
+  v.number+
+  ". ayet";
+
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 
 }
 
@@ -922,266 +1093,103 @@ function closeDetail(){
 
  document.getElementById(
   "detail"
- ).style.display = "none";
+ ).style.display=
+ "none";
+
 
  document.getElementById(
-  "sureView"
- ).style.display = "block";
+  "ayahPanel"
+ ).style.display=
+ "block";
+
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 
 }
 
 
-function backToSurahs(){
-
- document.getElementById(
-  "detail"
- ).style.display = "none";
-
- document.getElementById(
-  "sureView"
- ).style.display = "none";
-
- document.getElementById(
-  "surePanel"
- ).style.display = "block";
-
-}
-
-
-/* ==========================
-   TÜM KUR'AN ARAMASINI HAZIRLA
-========================== */
-
-async function prepareSearch(){
-
- if(searchReady){
-  return;
- }
-
- const results =
- document.getElementById(
-  "searchResults"
- );
-
- results.innerHTML =
-  '<div class="loading">' +
-  '🔎 Kur\'an aranabilir hale getiriliyor...<br>' +
-  'Bu işlem ilk kullanımda biraz sürebilir.' +
-  '</div>';
-
- try{
-
-  /*
-   Aynı anda çok fazla istek göndermemek
-   için 4'erli gruplar halinde yüklüyoruz.
-  */
-
-  for(
-   let start=0;
-   start<allSurahs.length;
-   start+=4
-  ){
-
-   const group =
-    allSurahs.slice(
-     start,
-     start+4
-    );
-
-   await Promise.all(
-    group.map(
-     async function(sure){
-
-      const number =
-       sure.no ||
-       sure.number ||
-       sure.id;
-
-      if(searchCache[number]){
-       return;
-      }
-
-      const response =
-       await fetch(
-        API + "/sure/" + number
-       );
-
-      if(!response.ok){
-       return;
-      }
-
-      const json =
-       await response.json();
-
-      const data =
-       json.data || json;
-
-      searchCache[number] = {
-       number:number,
-       name:
-        sure.turkce ||
-        sure.turkceAd ||
-        sure.name_tr ||
-        sure.nameTurkish ||
-        sure.name ||
-        sure.ad ||
-        ("Sure " + number),
-       verses:
-        data.ayetler ||
-        data.verses ||
-        data.ayahs ||
-        []
-      };
-
-     }
-    )
-   );
-
-  }
-
-  searchReady=true;
-
- }catch(error){
-
-  /*
-   Başarısız olan sureler sonraki
-   aramada tekrar denenebilir.
-  */
-
- }
-
-}
-
-
-/* ==========================
+/* =========================
    ARAMA
-========================== */
+========================= */
 
-document.getElementById(
+document
+.getElementById(
  "searchInput"
-).addEventListener(
+)
+.addEventListener(
  "input",
  async function(){
 
-  const query =
+  const query=
    this.value
-    .toLocaleLowerCase("tr-TR")
-    .trim();
+   .toLocaleLowerCase(
+    "tr-TR"
+   )
+   .trim();
 
-  const results =
+
+  const results=
    document.getElementById(
     "searchResults"
    );
 
-  if(query.length < 2){
 
-   results.innerHTML =
-    '<div class="searchHint">' +
-    'En az 2 karakter yazın.' +
-    '</div>';
+  if(
+   query.length<2
+  ){
+
+   results.innerHTML=
+    '<div class="searchInfo">'+
+    "En az 2 karakter yazın."+
+    "</div>";
 
    return;
+
   }
 
-  await prepareSearch();
 
-  const found=[];
+  if(!allLoaded){
 
-  Object.values(
-   searchCache
-  ).forEach(
-   function(sure){
+   results.innerHTML=
+    '<div class="loading">'+
+    "🔎 Ayetler aranabilir hale getiriliyor..."+
+    "</div>";
 
-    const sureName =
-     String(
-      sure.name || ""
-     ).toLocaleLowerCase(
-      "tr-TR"
+   await loadAll();
+
+  }
+
+
+  const found=
+   allVerses.filter(
+    function(v){
+
+     const text=
+      (
+       v.sureName+
+       " "+
+       v.reading+
+       " "+
+       v.meal
+      )
+      .toLocaleLowerCase(
+       "tr-TR"
+      );
+
+
+     return text.includes(
+      query
      );
 
-    if(
-     sureName.includes(query)
-    ){
-
-     found.push({
-      sure:sure.number,
-      sureName:sure.name,
-      ayet:null,
-      reading:"",
-      meal:"",
-      title:
-       sure.number +
-       ". " +
-       sure.name +
-       " Suresi",
-      text:
-       "Sure adına göre eşleşme"
-     });
-
     }
-
-    sure.verses.forEach(
-     function(verse,index){
-
-      const ayetNo =
-       verse.no ||
-       verse.number ||
-       verse.numberInSurah ||
-       index+1;
-
-      const reading =
-       String(
-        verse.okunus ||
-        verse.okunusu ||
-        verse.transcription ||
-        verse.reading ||
-        ""
-       );
-
-      const meal =
-       String(
-        verse.meal ||
-        verse.translation ||
-        verse.turkce ||
-        ""
-       );
-
-      const haystack =
-       (
-        reading +
-        " " +
-        meal
-       )
-       .toLocaleLowerCase(
-        "tr-TR"
-       );
-
-      if(
-       haystack.includes(query)
-      ){
-
-       found.push({
-        sure:sure.number,
-        sureName:sure.name,
-        ayet:ayetNo,
-        reading:reading,
-        meal:meal,
-        title:
-         sure.name +
-         " • Ayet " +
-         ayetNo,
-        text:
-         meal ||
-         reading
-       });
-
-      }
-
-     }
-    );
-
-   }
-  );
+   )
+   .slice(
+    0,
+    100
+   );
 
 
   results.innerHTML="";
@@ -1189,71 +1197,58 @@ document.getElementById(
 
   if(!found.length){
 
-   results.innerHTML =
-    '<div class="empty">' +
-    '🔎 Sonuç bulunamadı.' +
-    '</div>';
+   results.innerHTML=
+    '<div class="empty">'+
+    "🔎 Sonuç bulunamadı."+
+    "</div>";
 
    return;
+
   }
 
 
-  found.slice(0,100)
-  .forEach(
-   function(item){
+  found.forEach(
+   function(v){
 
-    const button =
+    const button=
      document.createElement(
       "button"
      );
 
-    button.className =
+
+    button.className=
      "result";
 
-    button.innerHTML =
-     '<div class="resultTitle">' +
-     esc(item.title) +
-     '</div>' +
-     '<div class="resultText">' +
-     esc(
-      item.text
-     ) +
-     '</div>';
 
-    button.onclick =
+    button.innerHTML=
+
+     '<div class="resultTitle">'+
+     esc(v.sureName)+
+     " • Ayet "+
+     v.number+
+     "</div>"+
+
+     '<div class="resultText">'+
+     esc(
+      v.meal||
+      v.reading
+     )+
+     "</div>";
+
+
+    button.onclick=
      function(){
 
-      if(
-       item.ayet === null
-      ){
+      document.getElementById(
+       "searchPanel"
+      ).style.display=
+       "none";
 
-       document.getElementById(
-        "searchPanel"
-       ).style.display="none";
 
-       loadSurah(
-        item.sure,
-        item.sureName,
-        ""
-       );
-
-      }else{
-
-       document.getElementById(
-        "searchPanel"
-       ).style.display="none";
-
-       showAyah(
-        item.sure,
-        item.sureName,
-        item.ayet,
-        item.reading,
-        item.meal
-       );
-
-      }
+      showDetail(v);
 
      };
+
 
     results.appendChild(
      button
@@ -1262,216 +1257,131 @@ document.getElementById(
    }
   );
 
- });
+ }
+);
 
 
-/* ==========================
-   FAVORİLER
-========================== */
+/* =========================
+   FAVORİLERİ GÖSTER
+========================= */
 
 async function showFavorites(){
 
- const panel =
+ const panel=
   document.getElementById(
    "searchPanel"
   );
 
- panel.style.display="block";
 
- const results =
+ panel.style.display=
+  "block";
+
+
+ const results=
   document.getElementById(
    "searchResults"
   );
 
+
  if(!favorites.length){
 
-  results.innerHTML =
-   '<div class="empty">' +
-   '⭐ Henüz favori ayetiniz yok.<br><br>' +
-   'Bir ayetin altındaki Favori butonuna dokunun.' +
-   '</div>';
+  results.innerHTML=
+   '<div class="empty">'+
+   "⭐ Henüz favori ayetiniz yok."+
+   "<br><br>"+
+   "Bir ayetin altındaki Favori butonuna dokunun."+
+   "</div>";
 
   return;
+
  }
 
- results.innerHTML =
-  '<div class="loading">' +
-  '⭐ Favoriler hazırlanıyor...' +
-  '</div>';
 
- const output=[];
+ if(!allLoaded){
+
+  results.innerHTML=
+   '<div class="loading">'+
+   "⭐ Favoriler hazırlanıyor..."+
+   "</div>";
+
+  await loadAll();
+
+ }
 
 
- for(
-  const key of favorites
- ){
+ const found=
+  allVerses.filter(
+   function(v){
 
-  const parts =
-   key.split(":");
-
-  const sure =
-   Number(parts[0]);
-
-  const ayet =
-   Number(parts[1]);
-
-  try{
-
-   const response =
-    await fetch(
-     API +
-     "/ayet/" +
-     sure +
-     "/" +
-     ayet
+    return isFavorite(
+     v.sure,
+     v.number
     );
 
-   if(!response.ok){
-    continue;
    }
+  );
 
-   const json =
-    await response.json();
 
-   const data =
-    json.data || json;
+ results.innerHTML="";
 
-   const sureObj =
-    allSurahs.find(
-     function(s){
-      return Number(
-       s.no ||
-       s.number ||
-       s.id
-      ) === sure;
-     }
+
+ found.forEach(
+  function(v){
+
+   const button=
+    document.createElement(
+     "button"
     );
 
-   const sureName =
-    sureObj
-    ? (
-       sureObj.turkce ||
-       sureObj.turkceAd ||
-       sureObj.name_tr ||
-       sureObj.nameTurkish ||
-       sureObj.name ||
-       sureObj.ad
-      )
-    : "Sure " + sure;
 
-   output.push(
-    '<button class="result" '+
-    'data-sure="'+sure+'" '+
-    'data-ayet="'+ayet+'">'+
+   button.className=
+    "result";
+
+
+   button.innerHTML=
+
     '<div class="resultTitle">'+
-    '⭐ '+
-    esc(sureName)+
-    ' • Ayet '+
-    ayet+
-    '</div>'+
+    "⭐ "+
+    esc(v.sureName)+
+    " • Ayet "+
+    v.number+
+    "</div>"+
+
     '<div class="resultText">'+
-    esc(
-     data.meal ||
-     data.translation ||
-     data.turkce ||
-     ""
-    )+
-    '</div>'+
-    '</button>'
-   );
-
-  }catch(e){}
-
- }
+    esc(v.meal)+
+    "</div>";
 
 
- results.innerHTML =
-  output.join("");
+   button.onclick=
+    function(){
+
+     document.getElementById(
+      "searchPanel"
+     ).style.display=
+      "none";
 
 
- results
- .querySelectorAll(
-  ".result"
- )
- .forEach(
-  function(button){
-
-   button.onclick =
-    async function(){
-
-     const sure =
-      Number(
-       button.dataset.sure
-      );
-
-     const ayet =
-      Number(
-       button.dataset.ayet
-      );
-
-     const response =
-      await fetch(
-       API+
-       "/ayet/"+
-       sure+
-       "/"+
-       ayet
-      );
-
-     const json =
-      await response.json();
-
-     const data =
-      json.data || json;
-
-     const sureObj =
-      allSurahs.find(
-       function(s){
-        return Number(
-         s.no ||
-         s.number ||
-         s.id
-        ) === sure;
-       }
-      );
-
-     const name =
-      sureObj
-      ? (
-         sureObj.turkce ||
-         sureObj.name ||
-         sureObj.ad
-        )
-      : "Sure " + sure;
-
-     showAyah(
-      sure,
-      name,
-      ayet,
-      data.okunus ||
-      data.okunusu ||
-      data.transcription ||
-      data.reading ||
-      "",
-      data.meal ||
-      data.translation ||
-      data.turkce ||
-      ""
-     );
+     showDetail(v);
 
     };
+
+
+   results.appendChild(
+    button
+   );
 
   }
  );
 
+
 }
 
 
-/* ==========================
+/* =========================
    BAŞLAT
-========================== */
+========================= */
 
-loadSurahs();
+loadAll();
 
 </script>
 
